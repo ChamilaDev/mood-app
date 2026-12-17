@@ -1,6 +1,7 @@
 // Temporary: a place to check the shared components. Remove once every screen is built.
 import { useState, type ReactNode } from 'react';
 import { Bell, Plus } from 'lucide-react';
+import { useMotionValue, useMotionValueEvent } from 'motion/react';
 import { Burst } from '@/components/fx/Burst';
 import { CountUp } from '@/components/fx/CountUp';
 import { Ripple } from '@/components/fx/Ripple';
@@ -40,6 +41,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export default function Dev() {
   const [value, setValue] = useState<number>(CHECKIN_DEFAULT.value);
+  const mood = useMotionValue(value);
+  useMotionValueEvent(mood, 'change', setValue);
   const [range, setRange] = useState<'week' | 'month'>('week');
   const [on, setOn] = useState(true);
   const [done, setDone] = useState(4);
@@ -50,7 +53,7 @@ export default function Dev() {
     <main className="app-scroll safe-top safe-bottom" style={{ background: moodColor(value, 'soft'), transition: `background ${SCREEN_TINT_MS}ms var(--ease)` }}>
       <div className="flex flex-col items-center px-6 py-6">
         <h1 className="text-xl font-extrabold">Components</h1>
-        <MoodFace value={value} size={232} detailed blink className="my-8 drop-shadow-[0_18px_24px_rgb(38_52_69/.18)]" />
+        <MoodFace value={mood} size={232} detailed blink className="my-8 drop-shadow-[0_18px_24px_rgb(38_52_69/.18)]" />
         <div className="flex flex-col items-center" style={{ color: moodColor(value, 'ink') }}>
           <b aria-live="polite" className="text-[40px] leading-tight font-black tracking-[-0.03em]">
             {labelFor(value)}
@@ -58,7 +61,7 @@ export default function Dev() {
           <span className="text-[13.5px] font-bold">{MOODS[moodIndex(value)].line}</span>
           <span className="text-xs tabular-nums">Value {value}</span>
         </div>
-        <MoodSlider value={value} onChange={setValue} className="mt-5" />
+        <MoodSlider mood={mood} className="mt-5" />
         <Card className="mt-8 flex w-full justify-between p-5">
           {MOODS.map((mood, i) => (
             <span key={mood.name} className="flex flex-col items-center gap-1.5 text-xs font-bold text-tx-2">
