@@ -1,7 +1,7 @@
 import { motion, type Variants } from 'motion/react';
 import { MoodDot } from '@/components/mood/MoodDot';
 import { dayOf, isToday, WEEKDAYS, weekdayIndex, weekOf } from '@/lib/dates';
-import { labelFor } from '@/lib/mood';
+import { labelFor, moodIndex, moodValue } from '@/lib/mood';
 import { popIn } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import { dayMood, type Checkin } from '@/store/checkins';
@@ -29,7 +29,8 @@ export function WeekStrip({ entries }: { entries: Checkin[] }) {
               {weekday[0]}
             </span>
             <motion.span variants={popIn} className="grid">
-              <MoodDot value={mood} />
+              {/* A day's average can fall between two moods: show the one it's named after */}
+              <MoodDot value={mood === null ? null : moodValue(moodIndex(mood))} />
             </motion.span>
             <span aria-hidden className="text-xs font-bold text-tx-3">
               {dayOf(date)}
