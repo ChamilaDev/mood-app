@@ -73,6 +73,16 @@ describe('check-ins', () => {
   });
 });
 
+describe('dayMood', () => {
+  it('uses the demo moods, then the average of the day once the visitor checks in', async () => {
+    const { useCheckins, dayMood } = await load();
+    const week = () => ['14', '15', '16', '17', '18'].map((d) => dayMood(useCheckins.getState().entries, `2026-12-${d}`));
+    expect(week()).toEqual([25, 75, 100, 75, null]);
+    useCheckins.getState().add({ ...checkin, value: 25 });
+    expect(week()).toEqual([25, 75, 100, 50, null]);
+  });
+});
+
 describe('persistence', () => {
   it('survives a reload, and reset() goes back to the demo for good', async () => {
     let app = await load();

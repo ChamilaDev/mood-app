@@ -39,3 +39,10 @@ export const monthGrid = (year: number, month: number): (string | null)[] => {
     return day >= 1 && day <= days ? toIso(year, month, day) : null;
   });
 };
+
+/** '2:41 pm' → 'afternoon' */
+export const partOfDay = (time: string) => {
+  const hour = (parseInt(time, 10) % 12) + (time.endsWith('pm') ? 12 : 0);
+  if (hour < 12) return 'morning';
+  return hour < 17 ? 'afternoon' : 'evening';
+};

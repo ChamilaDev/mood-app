@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TODAY } from '@/data/demo';
-import { addDays, daysBetween, isFuture, isToday, monthGrid, weekdayIndex, weekOf, WEEKDAYS } from './dates';
+import { addDays, daysBetween, isFuture, isToday, monthGrid, partOfDay, weekdayIndex, weekOf, WEEKDAYS } from './dates';
 
 describe('dates', () => {
   it('treats the demo day as today', () => {
@@ -34,5 +34,9 @@ describe('dates', () => {
   it('pads a month that starts on Sunday and handles leap years', () => {
     expect(monthGrid(2026, 11).indexOf('2026-11-01')).toBe(6);
     expect(monthGrid(2028, 2).filter(Boolean)).toHaveLength(29);
+  });
+
+  it('names the part of the day', () => {
+    expect(['12:10 am', '9:10 am', '12:00 pm', '2:41 pm', '5:00 pm', '8:40 pm'].map(partOfDay)).toEqual(['morning', 'morning', 'afternoon', 'afternoon', 'evening', 'evening']);
   });
 });

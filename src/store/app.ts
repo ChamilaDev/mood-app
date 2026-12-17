@@ -33,6 +33,13 @@ export const useApp = create<AppState>()(
   )
 );
 
+/** "Sanduni" → "SD" as in the demo; other names use the first letters of up to two words */
+export const initialsOf = (name: string) => {
+  if (name === USER.name) return USER.initials;
+  const words = name.trim().split(/\s+/).slice(0, 2);
+  return words.map((word) => word.charAt(0).toUpperCase()).join('');
+};
+
 /** Throws away everything saved on this device and goes back to the demo content */
 export const reset = () => {
   for (const store of [useApp, useCheckins, useHabits]) store.persist.clearStorage();
