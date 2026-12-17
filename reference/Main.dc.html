@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tide — Welcome</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tide.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="td" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 470px; flex: none; background: #e1f4f2; overflow: hidden; border-radius: 0 0 44px 44px">
+<div class="row sp" style="position: relative; padding: 22px 24px 0; z-index: 2"><span class="row" style="gap: 8px"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#13857f"></circle><path d="M6 18c3-3 5-3 7 0s4 3 7 0 4-3 6 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path><circle cx="21" cy="11" r="3" fill="#f6c445"></circle></svg><b style="font-size: 23px; font-weight: 900; letter-spacing: -.03em; color: #263445">tide</b></span>
+<a href="Today.dc.html" class="btn sm btn-o" style="height: 40px">Log in</a></div>
+<div aria-hidden="true" style="position: absolute; right: 40px; top: 90px; width: 64px; height: 64px; border-radius: 50%; background: #f6c445; box-shadow: 0 0 0 14px rgba(246,196,69,.25), 0 0 0 30px rgba(246,196,69,.12); animation: td-float 6s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 128px; margin-left: -92px; animation: td-pop .8s var(--spring) .2s both"><div style="animation: td-float 4.5s ease-in-out infinite">
+<svg width="184" height="184" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="{{heroFill}}" style="transition: fill .6s"></circle><ellipse cx="37" cy="44" rx="4.5" ry="6" fill="#263445" style="transform-origin: 37px 44px; animation: td-blink 4s infinite"></ellipse><ellipse cx="63" cy="44" rx="4.5" ry="6" fill="#263445" style="transform-origin: 63px 44px; animation: td-blink 4s infinite"></ellipse><circle cx="28" cy="58" r="5" fill="#ff8f6b" opacity=".35"></circle><circle cx="72" cy="58" r="5" fill="#ff8f6b" opacity=".35"></circle><path d="{{heroMouth}}" fill="none" stroke="#263445" stroke-width="4.5" stroke-linecap="round" style="transition: d .5s"></path></svg>
+</div></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px">
+<svg width="780" height="120" viewBox="0 0 780 120" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; animation: td-wave 9s linear infinite"><path d="M0 50 C65 20 130 20 195 50 S325 80 390 50 S520 20 585 50 S715 80 780 50 V120 H0z" fill="#9edbd5"></path></svg>
+<svg width="780" height="120" viewBox="0 0 780 120" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; animation: td-wave 6s linear infinite reverse"><path d="M0 70 C65 50 130 50 195 70 S325 90 390 70 S520 50 585 70 S715 90 780 70 V120 H0z" fill="#5cbdb4"></path></svg>
+<svg width="780" height="120" viewBox="0 0 780 120" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; animation: td-wave 12s linear infinite"><path d="M0 92 C65 80 130 80 195 92 S325 104 390 92 S520 80 585 92 S715 104 780 92 V120 H0z" fill="#ffffff"></path></svg>
+</div>
+<div class="row" style="position: absolute; left: 0; right: 0; bottom: 78px; justify-content: center; gap: 10px; z-index: 2"><sc-for list="{{faces}}" as="f" hint-placeholder-count="5"><button type="button" onClick="{{f.pick}}" aria-label="{{f.name}}" aria-pressed="{{f.sel}}" style="width: 48px; height: 48px; border: 0; padding: 0; border-radius: 50%; background: none; cursor: pointer; transform: {{f.sc}}; transition: transform .35s var(--spring); animation: td-pop .5s var(--spring) {{f.d}} both"><svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="{{f.c}}" stroke="#ffffff" stroke-width="{{f.ring}}"></circle><circle cx="37" cy="44" r="6" fill="#263445"></circle><circle cx="63" cy="44" r="6" fill="#263445"></circle><path d="{{f.m}}" fill="none" stroke="#263445" stroke-width="6" stroke-linecap="round"></path></svg></button></sc-for></div>
+</div>
+<div class="col" style="padding: 22px 26px 0; gap: 12px; flex: 1">
+<h1 class="h1 up a2" style="font-size: 34px">Small check-ins.<br><span style="color: #13857f">The big picture.</span></h1>
+<p class="t2 up a3" style="font-size: 16px">Log how you feel in ten seconds, keep the habits that matter, and find out what actually lifts your mood.</p>
+</div>
+<div class="col up a4" style="padding: 16px 24px 30px; gap: 10px"><a href="CheckIn.dc.html" class="btn btn-p" style="width: 100%">How are you feeling?<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><span class="xs t3" style="text-align: center">Private by default. Your entries stay on your phone.</span></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const MOODS = [['Rough', '#8b7cf6', '#f1eefe', '#5b4bc4'], ['Low', '#5aa9e6', '#e8f3fc', '#2a6fa8'], ['Okay', '#f6c445', '#fef6e0', '#8a6200'], ['Good', '#5cc98a', '#e6f7ee', '#1f7a4a'], ['Great', '#ff8f6b', '#fff0ea', '#b4441f']];
+const mouth = (v) => { const k = -14 + 30 * v; return 'M34 63 Q50 ' + (63 + k).toFixed(1) + ' 66 63'; };
+const lerp = (a, b, t) => a + (b - a) * t;
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (c1, c2, t) => { const a = hex(c1), b = hex(c2); return 'rgb(' + a.map((x, i) => Math.round(lerp(x, b[i], t))).join(',') + ')'; };
+const moodAt = (v, k) => { const p = Math.max(0, Math.min(1, v)) * 4; const i = Math.min(3, Math.floor(p)); return mix(MOODS[i][k], MOODS[i + 1][k], p - i); };
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const sel = st.sel ?? 3;
+    return {
+      heroFill: MOODS[sel][1], heroMouth: mouth(sel / 4),
+      faces: MOODS.map(([name, c], i) => ({ name, c, m: mouth(i / 4), sel: i === sel ? 'true' : 'false', sc: i === sel ? 'scale(1.2) translateY(-4px)' : 'none', ring: i === sel ? 6 : 0, d: (0.35 + i * 0.07).toFixed(2) + 's', pick: () => this.setState({ sel: i }) }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

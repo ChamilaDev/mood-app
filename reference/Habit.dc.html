@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tide — Habit detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tide.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="td" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="row sp" style="padding: 18px 20px 6px; flex: none"><a href="Today.dc.html" class="icb" aria-label="Back"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><b class="h3">Habit</b><a href="NewHabit.dc.html" class="icb" aria-label="Edit habit"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M14 6l4 4"></path></svg></a></div>
+<div class="scr"><div class="col" style="padding: 8px 20px 24px; gap: 16px">
+<div class="col up a1" style="align-items: center; gap: 8px; padding: 22px 18px 20px; border-radius: 30px; background: #e6f7ee; position: relative; overflow: hidden">
+<svg aria-hidden="true" width="390" height="60" viewBox="0 0 390 60" style="position: absolute; left: -20px; bottom: -6px; opacity: .6"><path d="M0 40 C60 20 120 20 180 40 S300 60 390 30 V60 H0z" fill="#c8eed8"></path></svg>
+<span class="av" style="width: 84px; height: 84px; border-radius: 28px; background: #5cc98a; color: #ffffff; position: relative; box-shadow: 0 14px 26px -14px rgba(31,122,74,.8); animation: td-bob 3s ease-in-out infinite"><span style="display: grid; transform: scale(1.45)"><svg class="i s28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-5l3-1 2 2 4-1 3 3 6 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z M3 19h18"></path></svg></span></span>
+<b class="h1" style="font-size: 26px; position: relative">Morning walk</b>
+<span class="sm" style="color: #2f5e45; font-weight: 700; position: relative">20 minutes · every day · before 9 am</span>
+<span class="row" style="gap: 6px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #b4441f; font-weight: 900; position: relative; margin-top: 4px"><span style="display: grid; animation: td-flame 1.2s ease-in-out infinite"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-7 0-4-3-6-4-9-1.5 2-2 3-3 3-1 0-1.5-2-1.5-4C7 7 5 10 5 15c0 4.3 3 7 7 7z"></path></svg></span><span>{{streak}}-day streak</span></span>
+</div>
+<div class="row up a2" style="gap: 10px"><sc-for list="{{stats}}" as="s" hint-placeholder-count="3"><div class="card col" style="flex: 1; padding: 14px 10px; align-items: center; gap: 2px"><b style="font-size: 24px; font-weight: 900; color: {{s.c}}">{{s.v}}</b><span class="xs t3" style="font-weight: 700; text-align: center">{{s.l}}</span></div></sc-for></div>
+<div class="card col up a3" style="padding: 16px 16px 18px; gap: 12px">
+<div class="row sp"><b class="h3">December</b><span class="xs t3" style="font-weight: 700">Tap a day to change it</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px"><sc-for list="{{dows}}" as="w" hint-placeholder-count="7"><span class="xs t3" style="text-align: center; font-weight: 800">{{w}}</span></sc-for>
+<sc-for list="{{cal}}" as="c" hint-placeholder-count="31"><button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.sel}}" disabled="{{c.future}}" style="grid-column-start: {{c.gc}}; aspect-ratio: 1; border-radius: 12px; border: 0; padding: 0; cursor: {{c.cur}}; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; background: {{c.bg}}; color: {{c.fg}}; box-shadow: {{c.sh}}; transition: background .3s, color .3s; animation: {{c.anim}}">{{c.n}}</button></sc-for></div>
+<div class="row xs t3" style="gap: 14px; font-weight: 700"><span class="row" style="gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #5cc98a"></span>Done</span><span class="row" style="gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 2px #cdd7da"></span>Missed</span><span class="row" style="gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 2px #13857f"></span>Today</span></div>
+</div>
+<div class="card col up a4" style="padding: 16px; gap: 10px"><div class="row sp"><b class="h3">Since you started</b><span class="xs t3" style="font-weight: 700">{{sinceNote}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px"><sc-for list="{{since}}" as="d" hint-placeholder-count="35"><span title="{{d.t}}" style="height: 22px; border-radius: 7px; background: {{d.c}}; box-shadow: {{d.sh}}; animation: td-pop .4s var(--spring) {{d.dl}} both"></span></sc-for></div>
+<div class="row sp xs t3" style="font-weight: 700"><span>16 Nov</span><span>20 Dec</span></div></div>
+<div class="card col up a5" style="padding: 16px; gap: 14px">
+<div class="row" style="gap: 12px"><span class="av" style="width: 42px; height: 42px; border-radius: 14px; background: #e1f4f2; color: #0e6e69"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z M10 21h4"></path></svg></span><span class="col grow"><b>Reminder</b><span class="sm t3">{{remText}}</span></span><button type="button" role="switch" aria-checked="{{remSel}}" aria-label="Reminder" onClick="{{toggleRem}}" style="width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 0; cursor: pointer; position: relative; background: {{remBg}}; transition: background .3s"><span style="position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 6px rgba(38,52,69,.3); transform: {{remX}}; transition: transform .35s var(--spring)"></span></button></div>
+<div class="row" style="gap: 6px"><sc-for list="{{times}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" style="flex: 1; justify-content: center; padding: 0 6px; font-size: 13.5px" aria-pressed="{{t.sel}}" onClick="{{t.pick}}">{{t.t}}</button></sc-for></div>
+</div>
+<div class="row sm up a6" style="gap: 12px; padding: 14px 16px; border-radius: 22px; background: #f4f7f8"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="flex: none"><circle cx="50" cy="50" r="46" fill="#5cc98a"></circle><circle cx="37" cy="44" r="6.5" fill="#263445"></circle><circle cx="63" cy="44" r="6.5" fill="#263445"></circle><path d="M34 63 Q50 74.5 66 63" fill="none" stroke="#263445" stroke-width="7" stroke-linecap="round"></path></svg><span class="t2"><b style="color: #263445">You feel better on walk days.</b> Mood averages 2.7 when you walk and 2.0 when you don’t.</span></div>
+</div></div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="bottom: 30px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}</div></sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const def = {}; [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17].forEach((d) => { def[d] = true; });
+    const done = st.done || def;
+    const days = Object.keys(done).filter((k) => done[k]).length;
+    let streak = 0; for (let d = 17; d >= 1 && done[d]; d--) streak++;
+    let best = 0, run = 0; for (let d = 1; d <= 17; d++) { run = done[d] ? run + 1 : 0; best = Math.max(best, run); }
+    const rem = st.rem ?? true;
+    const tm = st.tm ?? 1;
+    const T = ['7:00', '7:30', '8:00', '8:30'];
+    return {
+      streak, stats: [[days + '/17', 'days this month', '#1f7a4a'], [String(best), 'best streak', '#b4441f'], [String(12 + days), 'walks in total', '#0e6e69']].map(([v, l, c]) => ({ v, l, c })),
+      dows: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+      cal: Array.from({ length: 31 }, (_, i) => { const n = i + 1; const fut = n > 17; const on = !!done[n]; const today = n === 17;
+        return { n, gc: n === 1 ? 2 : 'auto', future: fut, sel: on ? 'true' : 'false', cur: fut ? 'default' : 'pointer', aria: n + ' December: ' + (fut ? 'upcoming' : on ? 'done' : 'missed'),
+          bg: fut ? '#f4f7f8' : on ? '#5cc98a' : '#ffffff', fg: fut ? '#7d8b99' : on ? '#0f4428' : '#64748a', sh: today ? '0 0 0 2.5px #ffffff, 0 0 0 4.5px #13857f' : on || fut ? 'none' : 'inset 0 0 0 2px #cdd7da',
+          anim: st.last === n ? 'td-check .4s var(--spring) both' : 'none',
+          pick: () => { if (fut) return; this.setState({ done: { ...done, [n]: !on }, last: n }); } }; }),
+      sinceNote: (12 + days) + ' of 31 days',
+      since: Array.from({ length: 35 }, (_, k) => { const nov = k + 16; const isNov = nov <= 30; const dec = nov - 30; const before = k === 0; const fut = !isNov && dec > 17; const on = isNov ? !before && nov !== 19 && nov !== 26 : !!done[dec];
+        return { t: isNov ? nov + ' Nov' : dec + ' Dec', c: before || fut ? '#f4f7f8' : on ? '#5cc98a' : '#ffffff', sh: !before && !fut && !on ? 'inset 0 0 0 2px #cdd7da' : (!isNov && dec === 17 ? 'inset 0 0 0 2.5px #13857f' : 'none'), dl: (k * 0.012).toFixed(3) + 's' }; }),
+      remText: rem ? 'Every day at ' + T[tm] + ' am' : 'Off', remSel: rem ? 'true' : 'false', remBg: rem ? '#13857f' : '#cdd7da', remX: rem ? 'translateX(20px)' : 'none',
+      toggleRem: () => this.setState({ rem: !rem }),
+      times: T.map((t, i) => ({ t, cls: 'chip' + (i === tm ? ' on' : ''), sel: i === tm ? 'true' : 'false', pick: () => { this.setState({ tm: i, rem: true, toast: 'Reminder set for ' + t + ' am' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 1800); } })),
+      toast: st.toast || ''
+    };
+  }
+}
+
+</script>
+</body>
+</html>

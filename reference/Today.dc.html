@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tide — Today</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tide.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="td" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="scr">
+<div class="col" style="padding: 20px 20px 24px; gap: 18px">
+<div class="row sp up a1"><span class="col"><span class="sm t3" style="font-weight: 700">Thursday, 17 December</span><b class="h1" style="font-size: 26px">Good afternoon, Sanduni</b></span><span class="av" style="width: 46px; height: 46px; background: #fff0ea; color: #b4441f">SD</span></div>
+<a href="CheckIn.dc.html" class="row up a2" style="gap: 14px; padding: 16px 18px; border-radius: 28px; background: #e6f7ee; position: relative; overflow: hidden">
+<svg aria-hidden="true" width="64" height="64" viewBox="0 0 100 100" style="flex: none; animation: td-bob 3.5s ease-in-out infinite"><circle cx="50" cy="50" r="46" fill="#5cc98a"></circle><circle cx="37" cy="44" r="6" fill="#263445"></circle><circle cx="63" cy="44" r="6" fill="#263445"></circle><path d="M34 63 Q50 74.5 66 63" fill="none" stroke="#263445" stroke-width="6" stroke-linecap="round"></path></svg>
+<span class="col grow" style="gap: 2px"><span class="lbl" style="color: #1f7a4a">This morning · 9:10 am</span><b class="h2">You felt good</b><span class="sm" style="color: #2f5e45">Rested, calm · “Slept 8 hours for once”</span></span>
+<span class="icb" style="background: #ffffff; box-shadow: none; color: #1f7a4a"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+</a>
+<div class="row sp up a3"><sc-for list="{{week}}" as="w" hint-placeholder-count="7"><span class="col" style="align-items: center; gap: 6px; width: 42px; padding: 8px 0; border-radius: 18px; background: {{w.bg}}; box-shadow: {{w.sh}}"><span class="xs" style="font-weight: 800; color: {{w.lc}}">{{w.d}}</span><span style="width: 26px; height: 26px; border-radius: 50%; background: {{w.c}}; display: grid; place-items: center; animation: td-pop .5s var(--spring) {{w.dl}} both"><svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true" style="opacity: {{w.fo}}"><circle cx="37" cy="44" r="7" fill="#263445"></circle><circle cx="63" cy="44" r="7" fill="#263445"></circle><path d="{{w.m}}" fill="none" stroke="#263445" stroke-width="8" stroke-linecap="round"></path></svg></span><span class="xs t3" style="font-weight: 700">{{w.n}}</span></span></sc-for></div>
+<div class="col up a4" style="gap: 12px">
+<div class="row" style="gap: 14px"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#edf2f3" stroke-width="7"></circle><circle cx="27" cy="27" r="22" fill="none" stroke="#13857f" stroke-width="7" stroke-linecap="round" stroke-dasharray="{{ringDash}} 139" transform="rotate(-90 27 27)" style="transition: stroke-dasharray .7s var(--spring)"></circle></svg><span class="col grow"><b class="h2">Today’s habits</b><span class="sm t3" aria-live="polite">{{doneText}}</span></span><a href="NewHabit.dc.html" class="icb" aria-label="New habit"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a></div>
+<sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 12px; padding: 14px 16px; border-radius: 22px; background: #fef6e0; color: #6b4d00; animation: td-pop .5s var(--spring) both"><span style="color: #e0a100; animation: td-flame 1.2s ease-in-out infinite"><svg class="i s24" viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor; stroke: none"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></svg></span><b class="sm">Every habit done today. That’s a perfect day!</b></div></sc-if>
+<div class="card col" style="padding: 14px 16px; gap: 10px">
+<div class="row" style="gap: 12px"><span class="av" style="width: 46px; height: 46px; border-radius: 16px; background: #e8f3fc; color: #2a6fa8"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg></span><span class="col grow"><b>Drink water</b><span class="xs t3">{{water}} of 8 glasses</span></span><button type="button" class="btn sm" style="height: 40px; background: #e8f3fc; color: #2a6fa8" onClick="{{addWater}}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Glass</button></div>
+<div class="row" style="gap: 6px"><sc-for list="{{drops}}" as="d" hint-placeholder-count="8"><button type="button" onClick="{{d.set}}" aria-label="{{d.aria}}" style="flex: 1; height: 34px; border-radius: 10px; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; background: {{d.bg}}; color: {{d.fg}}; transition: background .3s"><span style="display: grid; animation: {{d.anim}}"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg></span></button></sc-for></div>
+</div>
+<sc-for list="{{habits}}" as="h" hint-placeholder-count="5"><div class="card row" style="padding: 12px 14px 12px 16px; gap: 12px; opacity: {{h.op}}; transition: opacity .3s">
+<span class="av" style="width: 46px; height: 46px; border-radius: 16px; background: {{h.soft}}; color: {{h.ink}}"><sc-if value="{{h.i0}}" hint-placeholder-val="{{ true }}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-5l3-1 2 2 4-1 3 3 6 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z M3 19h18"></path></svg></sc-if><sc-if value="{{h.i1}}" hint-placeholder-val="{{ false }}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19a2 2 0 0 1 2-2h13"></path></svg></sc-if><sc-if value="{{h.i2}}" hint-placeholder-val="{{ false }}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4 0-8-2-9-6 3 0 6 1 9 4 3-3 6-4 9-4-1 4-5 6-9 6z M12 18c-2-3-2-7 0-11 2 4 2 8 0 11z"></path></svg></sc-if><sc-if value="{{h.i3}}" hint-placeholder-val="{{ false }}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M14 6l4 4"></path></svg></sc-if><sc-if value="{{h.i4}}" hint-placeholder-val="{{ false }}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if></span>
+<a href="Habit.dc.html" class="col grow"><b style="text-decoration: {{h.strike}}; text-decoration-color: {{h.c}}; text-decoration-thickness: 2px">{{h.t}}</b><span class="row xs t3" style="gap: 4px"><sc-if value="{{h.hasStreak}}" hint-placeholder-val="{{ true }}"><span style="color: #ff8f6b; display: grid"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-7 0-4-3-6-4-9-1.5 2-2 3-3 3-1 0-1.5-2-1.5-4C7 7 5 10 5 15c0 4.3 3 7 7 7z"></path></svg></span></sc-if>{{h.sub}}</span></a>
+<button type="button" onClick="{{h.toggle}}" role="checkbox" aria-checked="{{h.sel}}" aria-label="{{h.t}}" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: {{h.bg}}; color: #fff; box-shadow: inset 0 0 0 2.5px {{h.bd}}; display: grid; place-items: center; transition: background .3s, box-shadow .3s; flex: none">
+<sc-if value="{{h.done}}" hint-placeholder-val="{{ false }}"><span style="display: grid; animation: td-check .45s var(--spring) both"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span></sc-if>
+<sc-if value="{{h.burst}}" hint-placeholder-val="{{ false }}"><span class="burst" aria-hidden="true" style="position: absolute; inset: 0" key="{{h.key}}"><sc-for list="{{h.parts}}" as="p" hint-placeholder-count="8"><i style="--r: {{p.r}}; background: {{p.c}}"></i></sc-for></span></sc-if>
+</button>
+</div></sc-for>
+</div>
+</div>
+</div>
+<nav class="tabs" aria-label="Main">
+<a href="Today.dc.html" class="tab on"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"></path></svg>Today</a>
+<a href="Journal.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19a2 2 0 0 1 2-2h13"></path></svg>Journal</a>
+<a href="CheckIn.dc.html" class="tab" aria-label="New check-in"><span class="plus"><svg class="i s28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a>
+<a href="Insights.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg>Insights</a>
+<a href="Habit.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>Habits</a>
+</nav>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const MOODS = [['Rough', '#8b7cf6', '#f1eefe', '#5b4bc4'], ['Low', '#5aa9e6', '#e8f3fc', '#2a6fa8'], ['Okay', '#f6c445', '#fef6e0', '#8a6200'], ['Good', '#5cc98a', '#e6f7ee', '#1f7a4a'], ['Great', '#ff8f6b', '#fff0ea', '#b4441f']];
+const mouth = (v) => { const k = -14 + 30 * v; return 'M34 63 Q50 ' + (63 + k).toFixed(1) + ' 66 63'; };
+const lerp = (a, b, t) => a + (b - a) * t;
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (c1, c2, t) => { const a = hex(c1), b = hex(c2); return 'rgb(' + a.map((x, i) => Math.round(lerp(x, b[i], t))).join(',') + ')'; };
+const moodAt = (v, k) => { const p = Math.max(0, Math.min(1, v)) * 4; const i = Math.min(3, Math.floor(p)); return mix(MOODS[i][k], MOODS[i + 1][k], p - i); };
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._b); }
+  renderVals() {
+    const st = this.state || {};
+    const H = [['Morning walk', '20 min · before 9 am', '#5cc98a', '#e6f7ee', '#1f7a4a', 3, true], ['Read 10 pages', 'Atomic Habits · page 142', '#f6c445', '#fef6e0', '#8a6200', 5, true], ['Meditate', '5 min · breathing', '#13857f', '#e1f4f2', '#0e6e69', 8, true], ['3 good things', 'Write them in your journal', '#ff8f6b', '#fff0ea', '#b4441f', 23, true], ['No phone after 10 pm', 'Tonight', '#8b7cf6', '#f1eefe', '#5b4bc4', 0, false]];
+    const done = st.done || H.map((h) => h[6]);
+    const water = st.water ?? 6;
+    const W = [['M', 1, 14], ['T', 3, 15], ['W', 4, 16], ['T', 3, 17], ['F', -1, 18], ['S', -1, 19], ['S', -1, 20]];
+    const count = done.filter(Boolean).length + (water >= 8 ? 1 : 0);
+    const total = H.length + 1;
+    const burst = st.burst;
+    const toggle = (i) => { const d = done.slice(); d[i] = !d[i]; this.setState({ done: d, burst: d[i] ? { i, k: Date.now() } : null }); clearTimeout(this._b); this._b = setTimeout(() => this.setState({ burst: null }), 700); };
+    return {
+      week: W.map(([d, m, n], i) => { const today = i === 3; const has = m >= 0; return { d, n, c: has ? MOODS[m][1] : '#edf2f3', m: has ? mouth(m / 4) : '', fo: has ? 1 : 0, bg: today ? '#e1f4f2' : 'transparent', sh: today ? 'inset 0 0 0 2px #13857f' : 'none', lc: today ? '#0e6e69' : '#64748a', dl: (0.25 + i * 0.05).toFixed(2) + 's' }; }),
+      ringDash: (count / total * 138.2).toFixed(1), doneText: count + ' of ' + total + ' done' + (count === total ? ' · perfect day' : ' · keep going'), allDone: count === total,
+      water, addWater: () => this.setState({ water: Math.min(8, water + 1), wk: Date.now() }),
+      drops: Array.from({ length: 8 }, (_, i) => ({ bg: i < water ? '#5aa9e6' : '#edf2f3', fg: i < water ? '#ffffff' : '#9aa8b5', anim: i === water - 1 && st.wk ? 'td-drop .45s var(--spring) both' : 'none', aria: 'Set water to ' + (i + 1) + ' glasses', set: () => this.setState({ water: i + 1 === water ? i : i + 1, wk: Date.now() }) })),
+      habits: H.map(([t, sub, c, soft, ink, streak], i) => ({ t, c, soft, ink, i0: i === 0, i1: i === 1, i2: i === 2, i3: i === 3, i4: i === 4,
+        sub: streak ? streak + '-day streak · ' + sub : sub, hasStreak: streak > 0, done: !!done[i], sel: done[i] ? 'true' : 'false',
+        bg: done[i] ? c : '#ffffff', bd: done[i] ? c : '#cdd7da', strike: done[i] ? 'line-through' : 'none', op: done[i] ? 0.85 : 1,
+        burst: !!burst && burst.i === i, key: burst ? 'b' + burst.k : 'b', parts: Array.from({ length: 8 }, (_, k) => ({ r: k * 45 + 'deg', c: k % 2 ? c : '#f6c445' })), toggle: () => toggle(i) }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

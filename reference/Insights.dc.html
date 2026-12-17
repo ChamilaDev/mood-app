@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tide — Insights</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tide.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="td" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div class="row sp" style="padding: 20px 20px 8px; flex: none"><b class="h1">Insights</b><div class="row" style="padding: 4px; border-radius: 999px; background: #edf2f3; gap: 2px"><sc-for list="{{ranges}}" as="r" hint-placeholder-count="2"><button type="button" onClick="{{r.pick}}" aria-pressed="{{r.sel}}" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 800; font-size: 13.5px; background: {{r.bg}}; color: {{r.fg}}; box-shadow: {{r.sh}}; transition: all .3s var(--spring)">{{r.t}}</button></sc-for></div></div>
+<div class="scr"><div class="col" style="padding: 8px 20px 24px; gap: 16px">
+<div class="card col up a1" style="padding: 18px 18px 14px; gap: 6px">
+<div class="row sp"><span class="col"><span class="lbl">Average mood</span><span class="row" style="gap: 8px"><b style="font-size: 28px; font-weight: 900; color: {{avgInk}}">{{avgLabel}}</b><span class="sm" style="font-weight: 800; color: #1f7a4a; padding: 3px 10px; border-radius: 999px; background: #e6f7ee">{{trend}}</span></span></span><svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="{{avgFill}}"></circle><circle cx="37" cy="44" r="6.5" fill="#263445"></circle><circle cx="63" cy="44" r="6.5" fill="#263445"></circle><path d="{{avgMouth}}" fill="none" stroke="#263445" stroke-width="7" stroke-linecap="round"></path></svg></div>
+<div style="position: relative; height: 170px; margin-top: 6px" key="{{rk}}">
+<svg width="314" height="170" viewBox="0 0 314 170" aria-hidden="true" style="position: absolute; left: 0; top: 0; overflow: visible">
+<line x1="0" y1="16" x2="314" y2="16" stroke="#edf2f3" stroke-width="1.5"></line><line x1="0" y1="70" x2="314" y2="70" stroke="#edf2f3" stroke-width="1.5"></line><line x1="0" y1="124" x2="314" y2="124" stroke="#edf2f3" stroke-width="1.5"></line>
+<path d="{{area}}" fill="#e1f4f2" style="animation: td-fade .8s var(--ease) .4s both"></path>
+<path d="{{line}}" fill="none" stroke="#13857f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="800" style="--c: 800; animation: td-draw 1.4s var(--ease) both"></path>
+</svg>
+<sc-for list="{{pts}}" as="p" hint-placeholder-count="7"><button type="button" onClick="{{p.pick}}" aria-label="{{p.aria}}" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{p.s}}px; height: {{p.s}}px; margin: {{p.mg}}px 0 0 {{p.mg}}px; border-radius: 50%; border: 3px solid #ffffff; background: {{p.c}}; padding: 0; cursor: pointer; box-shadow: 0 4px 10px -4px rgba(38,52,69,.5); animation: td-pop .4s var(--spring) {{p.d}} both; transition: width .25s var(--spring), height .25s var(--spring), margin .25s var(--spring)"></button></sc-for>
+<sc-if value="{{tip}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: {{tipX}}px; top: {{tipY}}px; transform: translateX(-50%); padding: 6px 10px; border-radius: 12px; background: #263445; color: #ffffff; font-size: 12px; font-weight: 800; white-space: nowrap; animation: td-pop .25s var(--spring) both">{{tipText}}</div></sc-if>
+</div>
+<div class="row sp" style="padding: 0 2px"><sc-for list="{{xl}}" as="x" hint-placeholder-count="7"><span class="xs t3" style="font-weight: 700; width: 14px; text-align: center">{{x.t}}</span></sc-for></div>
+</div>
+<div class="card col up a2" style="padding: 18px; gap: 14px">
+<div class="col"><b class="h2">What lifts your mood</b><span class="sm t3">Average mood on days with vs without, this month</span></div>
+<sc-for list="{{lifts}}" as="l" hint-placeholder-count="4"><div class="col" style="gap: 6px"><div class="row sp sm"><span class="row" style="gap: 8px; font-weight: 700"><span class="av" style="width: 30px; height: 30px; background: {{l.soft}}; color: {{l.ink}}; font-size: 12px">{{l.ini}}</span>{{l.t}}</span><b style="color: {{l.ink}}">{{l.v}}</b></div>
+<div style="position: relative; height: 12px; border-radius: 6px; background: #f4f7f8"><span style="position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #cdd7da"></span><span style="position: absolute; top: 0; bottom: 0; left: {{l.left}}; width: {{l.w}}; border-radius: 6px; background: {{l.c}}; transform-origin: {{l.org}}; animation: td-grow .9s var(--spring) {{l.d}} both"></span></div></div></sc-for>
+<div class="row sm" style="gap: 10px; padding: 12px 14px; border-radius: 18px; background: #e1f4f2; color: #0e5c58"><span style="display: grid"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-5l3-1 2 2 4-1 3 3 6 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z M3 19h18"></path></svg></span><span><b>Walk days lean happier.</b> You felt good or great on 10 of the 15 days you walked.</span></div>
+</div>
+<div class="card col up a3" style="padding: 18px; gap: 12px"><b class="h2">Through the day</b>
+<div class="row" style="gap: 10px"><sc-for list="{{tod}}" as="t" hint-placeholder-count="3"><div class="col" style="flex: 1; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 20px; background: {{t.soft}}"><span style="display: grid; color: {{t.ink}}"><sc-if value="{{t.i0}}" hint-placeholder-val="{{ true }}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2 M5 7l1.5 1.5 M19 7l-1.5 1.5 M3 15h18 M7 15a5 5 0 0 1 10 0 M6 19h12"></path></svg></sc-if><sc-if value="{{t.i1}}" hint-placeholder-val="{{ false }}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2"></path></svg></sc-if><sc-if value="{{t.i2}}" hint-placeholder-val="{{ false }}"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if></span><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="animation: td-bob 3s ease-in-out {{t.d}} infinite"><circle cx="50" cy="50" r="46" fill="{{t.c}}"></circle><circle cx="37" cy="44" r="6.5" fill="#263445"></circle><circle cx="63" cy="44" r="6.5" fill="#263445"></circle><path d="{{t.m}}" fill="none" stroke="#263445" stroke-width="7" stroke-linecap="round"></path></svg><b class="sm">{{t.t}}</b><span class="xs" style="color: {{t.ink}}; font-weight: 800">{{t.mood}}</span></div></sc-for></div>
+<span class="sm t2">Afternoons dip a little, usually on work days. A short walk after lunch might help.</span>
+</div>
+</div></div>
+<nav class="tabs" aria-label="Main">
+<a href="Today.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"></path></svg>Today</a>
+<a href="Journal.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19a2 2 0 0 1 2-2h13"></path></svg>Journal</a>
+<a href="CheckIn.dc.html" class="tab" aria-label="New check-in"><span class="plus"><svg class="i s28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a>
+<a href="Insights.dc.html" class="tab on"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg>Insights</a>
+<a href="Habit.dc.html" class="tab"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>Habits</a>
+</nav>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const MOODS = [['Rough', '#8b7cf6', '#f1eefe', '#5b4bc4'], ['Low', '#5aa9e6', '#e8f3fc', '#2a6fa8'], ['Okay', '#f6c445', '#fef6e0', '#8a6200'], ['Good', '#5cc98a', '#e6f7ee', '#1f7a4a'], ['Great', '#ff8f6b', '#fff0ea', '#b4441f']];
+const mouth = (v) => { const k = -14 + 30 * v; return 'M34 63 Q50 ' + (63 + k).toFixed(1) + ' 66 63'; };
+const lerp = (a, b, t) => a + (b - a) * t;
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (c1, c2, t) => { const a = hex(c1), b = hex(c2); return 'rgb(' + a.map((x, i) => Math.round(lerp(x, b[i], t))).join(',') + ')'; };
+const moodAt = (v, k) => { const p = Math.max(0, Math.min(1, v)) * 4; const i = Math.min(3, Math.floor(p)); return mix(MOODS[i][k], MOODS[i + 1][k], p - i); };
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const R = [3, 2, 3, 4, 1, 2, 3, 3, 4, 3, 0, 2, 3, 1, 3, 4, 3];
+    const r = st.r ?? 0;
+    const data = r === 0 ? R.slice(10) : R;
+    const labels = r === 0 ? ['F', 'S', 'S', 'M', 'T', 'W', 'T'] : data.map((_, i) => (i % 4 === 0 || i === data.length - 1) ? String(i + 1) : '');
+    const W = 314, n = data.length;
+    const P = data.map((m, i) => [n === 1 ? W / 2 : i * W / (n - 1), 124 - m * 27]);
+    let d = 'M' + P[0][0] + ' ' + P[0][1];
+    for (let i = 1; i < n; i++) { const [x0, y0] = P[i - 1], [x1, y1] = P[i]; const cx = (x0 + x1) / 2; d += ' C' + cx.toFixed(1) + ' ' + y0 + ' ' + cx.toFixed(1) + ' ' + y1 + ' ' + x1.toFixed(1) + ' ' + y1; }
+    const avg = data.reduce((a, b) => a + b, 0) / n;
+    const sel = st.sel;
+    const s = r === 0 ? 14 : 12;
+    const dayName = (i) => r === 0 ? ['Fri 11', 'Sat 12', 'Sun 13', 'Mon 14', 'Tue 15', 'Wed 16', 'Thu 17'][i] : (i + 1) + ' Dec';
+    const L = [['Time with family', 'FA', 1.1, '#ff8f6b', '#fff0ea', '#b4441f'], ['Reading before bed', 'RB', 0.8, '#f6c445', '#fef6e0', '#8a6200'], ['Morning walk', 'MW', 0.7, '#5cc98a', '#e6f7ee', '#1f7a4a'], ['Screens after 10 pm', 'SC', -0.9, '#8b7cf6', '#f1eefe', '#5b4bc4']];
+    return {
+      ranges: ['Week', 'Month'].map((t, i) => ({ t, sel: i === r ? 'true' : 'false', bg: i === r ? '#ffffff' : 'transparent', fg: i === r ? '#13857f' : '#64748a', sh: i === r ? '0 2px 6px rgba(38,52,69,.15)' : 'none', pick: () => this.setState({ r: i, sel: null }) })),
+      rk: 'r' + r, line: d, area: d + ' L' + W + ' 150 L0 150 Z',
+      avgLabel: MOODS[Math.round(avg)][0], avgInk: MOODS[Math.round(avg)][3], avgFill: moodAt(avg / 4, 1), avgMouth: mouth(avg / 4), trend: r === 0 ? '+0.4 vs last week' : '+0.3 vs November',
+      pts: P.map(([x, y], i) => ({ x, y, s: sel === i ? s + 8 : s, mg: -(sel === i ? s + 8 : s) / 2, c: MOODS[data[i]][1], d: (0.5 + i * (r === 0 ? 0.07 : 0.03)).toFixed(2) + 's', aria: dayName(i) + ': ' + MOODS[data[i]][0], pick: () => this.setState({ sel: sel === i ? null : i }) })),
+      tip: sel != null && sel < n, tipX: sel != null && P[sel] ? Math.min(280, Math.max(34, P[sel][0])) : 0, tipY: sel != null && P[sel] ? P[sel][1] - 44 : 0, tipText: sel != null && data[sel] != null ? dayName(sel) + ' · ' + MOODS[data[sel]][0] : '',
+      xl: labels.map((t) => ({ t })),
+      lifts: L.map(([t, ini, v, c, soft, ink], i) => ({ t, ini, c, soft, ink, v: (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1), left: v > 0 ? '50%' : (50 - Math.abs(v) / 1.6 * 50) + '%', w: (Math.abs(v) / 1.6 * 50) + '%', org: v > 0 ? 'left' : 'right', d: (0.3 + i * 0.1).toFixed(2) + 's' })),
+      tod: [['Morning', 3, 0], ['Afternoon', 2, 1], ['Evening', 3, 2]].map(([t, m, k]) => ({ t, mood: MOODS[m][0], c: MOODS[m][1], soft: MOODS[m][2], ink: MOODS[m][3], m: mouth(m / 4), i0: k === 0, i1: k === 1, i2: k === 2, d: (k * 0.4) + 's' }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

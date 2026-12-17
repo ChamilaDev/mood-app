@@ -1,0 +1,111 @@
+/* Tide: Tailwind CSS v4 theme. Copy to src/index.css.
+   White, calm teal primary, five soft mood colours, navy text (never black). Nunito. */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff; --soft: #f4f7f8; --card-2: #edf2f3; --line: #e4eaec; --line-2: #cdd7da;
+  --ink: #263445; --tx-2: #4c5b6b; --tx-3: #64748a; --tx-4: #9aa8b5;
+  --teal: #13857f; --teal-h: #0e6e69; --teal-soft: #e1f4f2; --wave-1: #9edbd5; --wave-2: #5cbdb4;
+  /* mood scale: fill / soft / ink */
+  --m0: #8b7cf6; --m0-soft: #f1eefe; --m0-ink: #5b4bc4;
+  --m1: #5aa9e6; --m1-soft: #e8f3fc; --m1-ink: #2a6fa8;
+  --m2: #f6c445; --m2-soft: #fef6e0; --m2-ink: #8a6200;
+  --m3: #5cc98a; --m3-soft: #e6f7ee; --m3-ink: #1f7a4a;
+  --m4: #ff8f6b; --m4-soft: #fff0ea; --m4-ink: #b4441f;
+  --flame: #ff8f6b; --star: #e0a100;
+  --card-shadow: 0 0 0 1px var(--line), 0 10px 24px -18px rgb(38 52 69 / .25);
+  --pop: 0 30px 60px -24px rgb(38 52 69 / .3);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+
+  --color-bg: var(--bg); --color-soft: var(--soft); --color-card-2: var(--card-2); --color-line: var(--line); --color-line-2: var(--line-2);
+  --color-ink: var(--ink); --color-tx-2: var(--tx-2); --color-tx-3: var(--tx-3); --color-tx-4: var(--tx-4);
+  --color-teal: var(--teal); --color-teal-h: var(--teal-h); --color-teal-soft: var(--teal-soft);
+  --color-rough: var(--m0); --color-rough-soft: var(--m0-soft); --color-rough-ink: var(--m0-ink);
+  --color-low: var(--m1); --color-low-soft: var(--m1-soft); --color-low-ink: var(--m1-ink);
+  --color-okay: var(--m2); --color-okay-soft: var(--m2-soft); --color-okay-ink: var(--m2-ink);
+  --color-good: var(--m3); --color-good-soft: var(--m3-soft); --color-good-ink: var(--m3-ink);
+  --color-great: var(--m4); --color-great-soft: var(--m4-soft); --color-great-ink: var(--m4-ink);
+  --color-flame: var(--flame); --color-star: var(--star);
+  --radius-md: 14px; --radius-lg: 18px; --radius-xl: 22px; --radius-2xl: 26px; --radius-3xl: 32px;
+  --shadow-card: var(--card-shadow); --shadow-pop: var(--pop);
+  --ease-smooth: cubic-bezier(.2, .8, .2, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  --animate-up: up .65s var(--ease) both;
+  --animate-fade: fade .3s both;
+  --animate-pop: pop .5s var(--spring) both;
+  --animate-check: check .45s var(--spring) both;
+  --animate-burst: burst .6s var(--ease) both;
+  --animate-float: float 4.5s ease-in-out infinite;
+  --animate-bob: bob 3.5s ease-in-out infinite;
+  --animate-blink: blink 4s infinite;
+  --animate-wave: wave 9s linear infinite;
+  --animate-drop: drop .45s var(--spring) both;
+  --animate-flame: flame 1.2s ease-in-out infinite;
+  --animate-ripple: ripple 1.6s var(--ease) infinite;
+  --animate-jump: jump 1.1s var(--spring) both;
+  --animate-tick: tick .5s var(--spring) both;
+  --animate-draw: draw 1.4s var(--ease) both;
+  --animate-grow-x: grow-x 1s var(--spring) both;
+  --animate-grow-y: grow-y .6s var(--spring) both;
+
+  @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.6); } }
+  @keyframes check { 0% { transform: scale(.4); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  /* each dot sets --r (its angle) */
+  @keyframes burst { from { opacity: 1; transform: rotate(var(--r)) translateY(0) scale(1); } to { opacity: 0; transform: rotate(var(--r)) translateY(-30px) scale(.4); } }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  @keyframes bob { 50% { transform: translateY(-4px) rotate(-3deg); } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  /* the wave SVG is twice the screen width and repeats every half */
+  @keyframes wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes drop { 0% { transform: translateY(-14px) scale(.6); opacity: 0; } 60% { transform: translateY(2px) scale(1.05); opacity: 1; } 100% { transform: none; } }
+  @keyframes flame { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.08) rotate(2deg); } }
+  @keyframes ripple { from { transform: scale(.4); opacity: .6; } to { transform: scale(2.6); opacity: 0; } }
+  @keyframes jump { 0%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-22px) scale(1.06, .94); } 55% { transform: translateY(0) scale(.96, 1.04); } }
+  @keyframes tick { from { opacity: 0; transform: translateY(60%); } }
+  @keyframes draw { from { stroke-dashoffset: var(--c, 800); } }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  @keyframes grow-y { from { transform: scaleY(0); } }
+  @keyframes breathe { 0%, 100% { transform: scale(.82); } 50% { transform: scale(1); } }
+}
+
+/* ---------- App feel ---------- */
+html, body, #root { height: 100%; margin: 0; background: var(--bg); overflow: hidden; overscroll-behavior: none; }
+body {
+  font-family: var(--font-sans); font-size: 15px; line-height: 1.45; color: var(--ink);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+button, a, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], label { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+input, textarea { font-size: 16px; user-select: text; }
+.app-frame { height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; background: var(--bg); }
+.app-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.app-scroll::-webkit-scrollbar { display: none; }
+.safe-top { padding-top: max(16px, env(safe-area-inset-top)); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+:focus-visible { outline: 2.5px solid var(--teal); outline-offset: 2px; }
+
+/* ---------- Helpers ---------- */
+@utility card { background: #fff; border-radius: 26px; box-shadow: var(--card-shadow); }
+@utility lbl { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--tx-3); }
+@utility press { transition: transform .2s var(--spring), background-color .2s, box-shadow .2s; &:active { transform: scale(.95); } }
+
+/* The mood slider (real input type=range) */
+.mood-range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; margin: 0; }
+.mood-range::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--m0), var(--m1), var(--m2), var(--m3), var(--m4)); }
+.mood-range::-moz-range-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--m0), var(--m1), var(--m2), var(--m3), var(--m4)); }
+.mood-range::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; margin-top: -11px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 6px rgb(255 255 255 / .6), 0 6px 16px rgb(38 52 69 / .3); transition: transform .2s var(--spring); }
+.mood-range::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 6px 16px rgb(38 52 69 / .3); }
+.mood-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
