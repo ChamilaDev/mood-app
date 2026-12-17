@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { forceDesktop, useIsPhone } from '@/lib/device';
 import CheckIn from '@/pages/CheckIn';
+import Dev from '@/pages/Dev';
 import HabitDetail from '@/pages/HabitDetail';
 import Habits from '@/pages/Habits';
 import Insights from '@/pages/Insights';
@@ -30,6 +31,8 @@ export function AppRoutes() {
         <Route path="habits" element={<Habits />} />
         <Route path="habits/new" element={<NewHabit />} />
         <Route path="habits/:id" element={<HabitDetail />} />
+        {/* Temporary */}
+        <Route path="dev" element={<Dev />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
