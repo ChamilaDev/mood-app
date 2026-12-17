@@ -1,0 +1,95 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { HABITS } from '@/data/demo';
+
+const saved = new Map<string, string>();
+// Tests run in Node, where zustand finds no window.localStorage
+vi.stubGlobal('window', {
+  localStorage: {
+    getItem: (key: string) => saved.get(key) ?? null,
+    setItem: (key: string, value: string) => saved.set(key, value),
+    removeItem: (key: string) => saved.delete(key)
+  }
+});
+
+// Loaded fresh each time, like a page reload
+const load = async () => {
+  vi.resetModules();
+  return { ...(await import('./app')), ...(await import('./checkins')), ...(await import('./habits')) };
+};
+const checkin = { value: 72, note: ' Nice walk ', feelings: ['Calm'], activities: ['Outdoors'] };
+
+beforeEach(() => saved.clear());
+
+describe('habits', () => {
+  it('seeds histories that match the streaks in demo.ts', async () => {
+    const { useHabits, streakOf, isDone } = await load();
+    const { habits } = useHabits.getState();
+    expect(habits.map(streakOf)).toEqual(HABITS.map((h) => h.streak));
+    expect(habits.map((h) => isDone(h))).toEqual(HABITS.map((h) => h.doneToday));
+    expect(habits[0].done).toHaveLength(27);
+    expect(habits[0].done.filter((d) => d.startsWith('2026-12'))).toHaveLength(15);
+    for (const h of habits) expect(h.done.every((d) => d >= h.startedOn)).toBe(true);
+  });
+
+  it('keeps the streak alive until the day is over, and recalculates past days', async () => {
+    const { useHabits, streakOf } = await load();
+    const { toggle } = useHabits.getState();
+    const walk = () => useHabits.getState().habits[0];
+    toggle('walk');
+    expect(streakOf(walk())).toBe(2);
+    toggle('walk');
+    expect(streakOf(walk())).toBe(3);
+    toggle('walk', '2026-12-14');
+    expect(streakOf(walk())).toBe(14);
+  });
+
+  it('skips days off in a streak', async () => {
+    const { useHabits, streakOf } = await load();
+    const weekdays = [true, true, true, true, true, false, false];
+    const done = ['2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16'];
+    useHabits.getState().updateHabit('walk', { days: weekdays, done });
+    expect(streakOf(useHabits.getState().habits[0])).toBe(5);
+  });
+
+  it('keeps water between 0 and 8', async () => {
+    const { useHabits } = await load();
+    useHabits.getState().setWater(12);
+    expect(useHabits.getState().water).toBe(8);
+    useHabits.getState().setWater(-1);
+    expect(useHabits.getState().water).toBe(0);
+  });
+});
+
+describe('check-ins', () => {
+  it('adds to the top and moves the streak from 23 to 24 once', async () => {
+    const { useCheckins, checkinStreak, hasCheckedIn } = await load();
+    expect(hasCheckedIn(useCheckins.getState())).toBe(false);
+    expect(checkinStreak(useCheckins.getState())).toBe(23);
+    useCheckins.getState().add(checkin);
+    useCheckins.getState().add(checkin);
+    expect(checkinStreak(useCheckins.getState())).toBe(24);
+    expect(useCheckins.getState().entries).toHaveLength(7);
+    expect(useCheckins.getState().entries[0]).toMatchObject({ note: 'Nice walk', date: '2026-12-17', time: '2:41 pm' });
+  });
+});
+
+describe('persistence', () => {
+  it('survives a reload, and reset() goes back to the demo for good', async () => {
+    let app = await load();
+    app.useApp.getState().setName('Nethmi');
+    app.useCheckins.getState().add(checkin);
+    app.useHabits.getState().setWater(8);
+
+    app = await load();
+    expect(app.useApp.getState().name).toBe('Nethmi');
+    expect(app.hasCheckedIn(app.useCheckins.getState())).toBe(true);
+    expect(app.useHabits.getState().water).toBe(8);
+
+    app.reset();
+    for (const state of [app, await load()]) {
+      expect(state.useApp.getState().name).toBe('Sanduni');
+      expect(state.useCheckins.getState().entries).toHaveLength(5);
+      expect(state.useHabits.getState().water).toBe(6);
+    }
+  });
+});

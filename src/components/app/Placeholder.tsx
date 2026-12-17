@@ -14,7 +14,7 @@ const LINKS = [
 /** Temporary page body until each screen is built */
 export function Placeholder({ title, text = 'This screen is coming soon.' }: { title: string; text?: string }) {
   return (
-    <div className="app-frame">
+    <div className="flex h-full flex-col">
       <main className="app-scroll safe-top safe-bottom px-6">
         <h1 className="animate-up text-[30px] leading-tight font-black tracking-[-0.025em]">{title}</h1>
         <p className="mt-2 text-tx-2">{text}</p>
