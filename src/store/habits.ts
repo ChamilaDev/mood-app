@@ -70,3 +70,54 @@ export const streakOf = (habit: TrackedHabit) => {
   }
   return streak;
 };
+
+/** The longest streak so far, counted just as gently */
+export const bestStreakOf = (habit: TrackedHabit) => {
+  let best = 0;
+  let run = 0;
+  for (let date = habit.startedOn; date <= TODAY_ISO; date = addDays(date, 1)) {
+    if (isDone(habit, date)) best = Math.max(best, ++run);
+    else if (isScheduled(habit, date) && date !== TODAY_ISO) run = 0;
+  }
+  return best;
+};
+
+/** Days done out of the days that count: the scheduled ones, and any extra day it was done anyway */
+const doneBetween = (habit: TrackedHabit, from: string) => {
+  let done = 0;
+  let total = 0;
+  for (let date = from > habit.startedOn ? from : habit.startedOn; date <= TODAY_ISO; date = addDays(date, 1)) {
+    if (isDone(habit, date)) done++;
+    if (isDone(habit, date) || isScheduled(habit, date)) total++;
+  }
+  return { done, total, ratio: total ? done / total : 0 };
+};
+export const thisMonth = (habit: TrackedHabit) => doneBetween(habit, `${TODAY_ISO.slice(0, 7)}-01`);
+export const sinceStart = (habit: TrackedHabit) => doneBetween(habit, habit.startedOn);
+
+/** before: not started yet · off: not one of its days · open: today, still to do */
+export type DayState = 'before' | 'future' | 'done' | 'missed' | 'off' | 'open';
+export const dayState = (habit: TrackedHabit, date: string): DayState => {
+  if (date > TODAY_ISO) return 'future';
+  if (date < habit.startedOn) return 'before';
+  if (isDone(habit, date)) return 'done';
+  if (!isScheduled(habit, date)) return 'off';
+  return date === TODAY_ISO ? 'open' : 'missed';
+};
+
+/** A single day proves nothing */
+const ENOUGH_DAYS = 2;
+/** This month's average mood (0–4) on days with the habit and days without, or null with too few days to compare */
+export const moodLink = (habit: TrackedHabit, moodOn: (date: string) => number | null) => {
+  const moods = { with: [] as number[], without: [] as number[] };
+  const month = `${TODAY_ISO.slice(0, 7)}-01`;
+  for (let date = month > habit.startedOn ? month : habit.startedOn; date <= TODAY_ISO; date = addDays(date, 1)) {
+    const mood = moodOn(date);
+    // Today isn't a day without it until it's over
+    if (mood === null || dayState(habit, date) === 'open') continue;
+    moods[isDone(habit, date) ? 'with' : 'without'].push(mood / 25);
+  }
+  if (Math.min(moods.with.length, moods.without.length) < ENOUGH_DAYS) return null;
+  const average = (list: number[]) => list.reduce((a, b) => a + b, 0) / list.length;
+  return { with: average(moods.with), without: average(moods.without) };
+};

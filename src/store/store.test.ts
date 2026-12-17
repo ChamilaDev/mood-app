@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { HABITS } from '@/data/demo';
+import { HABITS, WALK } from '@/data/demo';
 
 const saved = new Map<string, string>();
 // Tests run in Node, where zustand finds no window.localStorage
@@ -49,6 +49,41 @@ describe('habits', () => {
     const done = ['2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16'];
     useHabits.getState().updateHabit('walk', { days: weekdays, done });
     expect(streakOf(useHabits.getState().habits[0])).toBe(5);
+  });
+
+  it('works out the numbers on Habit detail', async () => {
+    const { useHabits, bestStreakOf, thisMonth, sinceStart, dayState } = await load();
+    const walk = () => useHabits.getState().habits[0];
+    expect(thisMonth(walk())).toMatchObject({ done: 15, total: 17 });
+    expect(sinceStart(walk())).toMatchObject({ done: 27, total: 31 });
+    expect(bestStreakOf(walk())).toBe(10);
+    expect(['2026-11-16', '2026-12-03', '2026-12-17', '2026-12-18'].map((d) => dayState(walk(), d))).toEqual(['before', 'missed', 'done', 'future']);
+    useHabits.getState().toggle('walk', '2026-12-14');
+    expect(thisMonth(walk())).toMatchObject({ done: 16, total: 17 });
+    expect(bestStreakOf(walk())).toBe(14);
+  });
+
+  it('only counts scheduled days, plus extra ones that were done', async () => {
+    const { useHabits, thisMonth, dayState } = await load();
+    const weekdays = [true, true, true, true, true, false, false];
+    const id = useHabits.getState().addHabit({ ...useHabits.getState().habits[0], days: weekdays });
+    const habit = () => useHabits.getState().habits.find((h) => h.id === id)!;
+    expect(habit()).toMatchObject({ startedOn: '2026-12-17', done: [] });
+    expect(thisMonth(habit())).toEqual({ done: 0, total: 1, ratio: 0 });
+    expect(dayState(habit(), '2026-12-17')).toBe('open');
+    // Friday 11 to Thursday 17, with a Saturday done
+    useHabits.getState().updateHabit(id, { startedOn: '2026-12-11', done: ['2026-12-12'] });
+    expect(thisMonth(habit())).toMatchObject({ done: 1, total: 6 });
+    expect(dayState(habit(), '2026-12-13')).toBe('off');
+  });
+
+  it('finds the mood averages in demo.ts', async () => {
+    const { useHabits, useCheckins, dayMood, moodLink } = await load();
+    const link = (i: number) => moodLink(useHabits.getState().habits[i], (d) => dayMood(useCheckins.getState().entries, d));
+    expect(link(0)?.with.toFixed(1)).toBe(WALK.moodWith.toFixed(1));
+    expect(link(0)?.without.toFixed(1)).toBe(WALK.moodWithout.toFixed(1));
+    // Read was only missed once
+    expect(link(1)).toBeNull();
   });
 
   it('keeps water between 0 and 8', async () => {
